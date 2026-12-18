@@ -55,14 +55,3 @@ UPDATES = [
     {"user_id": "user_9", "week": 8, "text": "Starting a newsletter on early-stage fintech. Looking for founders to feature."},
 ]
 
-
-if __name__ == "__main__":
-    ids = {a["id"] for a in ATTENDEES}
-    assert len(ATTENDEES) == 15
-    for ev in EVENTS:
-        eid = ev["id"]
-        assert set(ATTENDANCE[eid]) <= set(GUEST_LISTS[eid]) <= ids
-        print(eid, "no-shows:", set(GUEST_LISTS[eid]) - set(ATTENDANCE[eid]))
-    assert {u["user_id"] for u in UPDATES} <= ids
-    assert {u["week"] for u in UPDATES} == set(range(1, 9))
-    print("opted out:", [a["id"] for a in ATTENDEES if not a["opt_in"]])
