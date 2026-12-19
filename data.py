@@ -55,3 +55,106 @@ UPDATES = [
     {"user_id": "user_9", "week": 8, "text": "Starting a newsletter on early-stage fintech. Looking for founders to feature."},
 ]
 
+MEETING_CONFIRMATIONS = [
+    # Event 1
+    {
+        "user_a": "user_1",
+        "user_b": "user_2",
+        "event_id": "event_1",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_1",
+        "user_b": "user_3",
+        "event_id": "event_1",
+        "user_a_confirmed": True,
+        "user_b_confirmed": False
+    },
+    {
+        "user_a": "user_2",
+        "user_b": "user_5",
+        "event_id": "event_1",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_2",
+        "user_b": "user_6",
+        "event_id": "event_1",
+        "user_a_confirmed": False,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_3",
+        "user_b": "user_7",
+        "event_id": "event_1",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_5",
+        "user_b": "user_10",
+        "event_id": "event_1",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_6",
+        "user_b": "user_11",
+        "event_id": "event_1",
+        "user_a_confirmed": True,
+        "user_b_confirmed": False
+    },
+
+    # Event 2
+    {
+        "user_a": "user_1",
+        "user_b": "user_3",
+        "event_id": "event_2",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_1",
+        "user_b": "user_4",
+        "event_id": "event_2",
+        "user_a_confirmed": True,
+        "user_b_confirmed": False
+    },
+    {
+        "user_a": "user_3",
+        "user_b": "user_5",
+        "event_id": "event_2",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_4",
+        "user_b": "user_8",
+        "event_id": "event_2",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_5",
+        "user_b": "user_12",
+        "event_id": "event_2",
+        "user_a_confirmed": False,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_7",
+        "user_b": "user_11",
+        "event_id": "event_2",
+        "user_a_confirmed": True,
+        "user_b_confirmed": True
+    },
+    {
+        "user_a": "user_8",
+        "user_b": "user_13",
+        "event_id": "event_2",
+        "user_a_confirmed": True,
+        "user_b_confirmed": False
+    }
+]
