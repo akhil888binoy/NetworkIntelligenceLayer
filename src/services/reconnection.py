@@ -20,8 +20,6 @@ def is_relevant(person_a, person_b):
 
 
 
-
-
 def check_reconnection_eligibility(person_a , person_b , update):
 
 

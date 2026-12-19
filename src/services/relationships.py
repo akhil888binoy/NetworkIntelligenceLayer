@@ -16,8 +16,8 @@ def generate_relationship(event_id):
     for event in EVENTS:
         if event["id"] == event_id:
             event_date = event["date"]
-    
 
+    
     relationships =[]
 
     for i in range(len(actual_attendees)):

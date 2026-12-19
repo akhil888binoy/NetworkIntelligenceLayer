@@ -158,3 +158,5 @@ MEETING_CONFIRMATIONS = [
         "user_b_confirmed": False
     }
 ]
+
+

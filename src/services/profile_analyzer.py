@@ -51,11 +51,13 @@ def analyze_profiles(attendees):
         user_profile = UserProfile.model_validate(profile_data)
 
         user_profiles.append({
+            
             "id" : attendee['id'],
             "name" :attendee["name"],
             "bio":attendee["bio"],
             "opt_in":attendee["opt_in"],
             "profile" : user_profile
+
             })
 
     return user_profiles
