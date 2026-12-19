@@ -2,8 +2,8 @@
 import json
 import os
 from dotenv import load_dotenv
-from schemas import UserUpdate
-from llm import client, clean
+from src.schemas import UserUpdate
+from src.llm.llm import client, clean
 
 load_dotenv()
 

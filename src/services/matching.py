@@ -1,7 +1,7 @@
 import json
 import os
-from schemas import MatchExplanation
-from llm import client, clean
+from src.schemas import MatchExplanation
+from src.llm.llm import client, clean
 
 
 def calculate_match_score(user_a , user_b):

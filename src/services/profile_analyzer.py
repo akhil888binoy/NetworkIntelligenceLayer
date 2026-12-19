@@ -1,6 +1,6 @@
 
-from llm import client, clean
-from schemas import UserProfile
+from src.llm.llm import client, clean
+from src.schemas import UserProfile
 import os
 import json
 
