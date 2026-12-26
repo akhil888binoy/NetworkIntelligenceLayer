@@ -1,17 +1,22 @@
 
 from src.llm.llm import client, clean
-from src.schemas import UserProfile
+from src.schemas import UserProfile 
 import os
 import json
+from sqlalchemy.orm import Session  
+from src.models.models import User
 
 
-def analyze_profiles(attendees):
+def analyze_profiles(session : Session , user_id):
 
-    user_profiles = []
+        if user_id is None:
+                raise ValueError("user_id is required") 
 
-    for attendee in attendees:
+        user = session.get(User , user_id)
 
-        bio = attendee["bio"]
+        if user is None: raise ValueError("user not found")
+
+        bio = user.bio
 
         prompt = f"""
         You are a professional profile information extractor.
@@ -50,14 +55,13 @@ def analyze_profiles(attendees):
 
         user_profile = UserProfile.model_validate(profile_data)
 
-        user_profiles.append({
-            
-            "id" : attendee['id'],
-            "name" :attendee["name"],
-            "bio":attendee["bio"],
-            "opt_in":attendee["opt_in"],
-            "profile" : user_profile
 
-            })
+        user.role = user_profile.role
+        user.industry = user_profile.industry
+        user.needs = user_profile.needs
+        user.offers = user_profile.offers
+        user.interests = user_profile.interests
 
-    return user_profiles
+        session.commit()
+
+        return user

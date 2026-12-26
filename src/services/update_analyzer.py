@@ -1,14 +1,14 @@
 
 import json
 import os
-from dotenv import load_dotenv
 from src.schemas import UserUpdate
 from src.llm.llm import client, clean
+from sqlalchemy.orm import Session
+from src.models.models import ProfessionalUpdate , User
 
-load_dotenv()
 
 
-def analyze_update(update_text):
+def analyze_update(session : Session , update_text , user_id):
 
     prompt = f"""
     Analyze the following professional update.
@@ -54,5 +54,25 @@ def analyze_update(update_text):
     update_data = json.loads(response_text)
 
     user_update = UserUpdate.model_validate(update_data)
+
+    user = session.get(User , user_id)
+
+    if user is None:
+        raise ValueError("user not found")
+
+    user.needs = user_update.needs
+    user.offers = user_update.offers
+
+    professional_update = ProfessionalUpdate(
+        user_id = user_id,
+        text = update_text,
+        change_type =  user_update.change_type,
+        details = user_update.details,
+        needs = user_update.needs,
+        offers = user_update.offers,
+    )
+
+    session.add(professional_update)
+    session.commit()
 
     return user_update

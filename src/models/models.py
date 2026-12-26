@@ -51,20 +51,7 @@ class Recommendation(Base):
     score: Mapped[int]
     reason: Mapped[str] = mapped_column(Text, default="")
     icebreakers: Mapped[list] = mapped_column(JSON, default=list)
-
-
-class Relationship(Base):
-    __tablename__ = "relationships"
-    # ponytail: callers must store the pair in sorted order (user_a_id < user_b_id) so the unique key dedupes
-    __table_args__ = (UniqueConstraint("event_id", "user_a_id", "user_b_id"),)
-
-    id: Mapped[int] = mapped_column(primary_key=True)
-    event_id: Mapped[str] = mapped_column(ForeignKey("events.id"))
-    user_a_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
-    user_b_id: Mapped[str] = mapped_column(ForeignKey("users.id"))
-    user_a_confirmed: Mapped[bool] = mapped_column(default=False)
-    user_b_confirmed: Mapped[bool] = mapped_column(default=False)
-    confirmed_at: Mapped[datetime | None]  # set when both have confirmed
+    met: Mapped[bool] = mapped_column(default=False)  # from_user says they met to_user
 
 
 class ProfessionalUpdate(Base):
@@ -82,10 +69,10 @@ class ProfessionalUpdate(Base):
 
 class Nudge(Base):
     __tablename__ = "nudges"
-    __table_args__ = (UniqueConstraint("relationship_id", "update_id"),)  # blocks duplicate nudges
+    __table_args__ = (UniqueConstraint("recommendation_id", "update_id"),)  # blocks duplicate nudges
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    relationship_id: Mapped[int] = mapped_column(ForeignKey("relationships.id"))
+    recommendation_id: Mapped[int] = mapped_column(ForeignKey("recommendations.id"))
     update_id: Mapped[int] = mapped_column(ForeignKey("professional_updates.id"))
     reason: Mapped[str] = mapped_column(Text, default="")
     message: Mapped[str] = mapped_column(Text, default="")

@@ -1,45 +1,36 @@
-from data import ATTENDANCE , ATTENDEES , EVENTS , MEETING_CONFIRMATIONS
+from sqlalchemy.orm import Session
+from src.models.models import EventParticipant, Recommendation 
 
 
-def generate_relationship(event_id):
-    actual_attendees = []
+
+def confirm_meeting(session :Session , user_id , other_id , event_id):
+        
+        event_participants =  session.query(EventParticipant).filter_by(event_id=event_id , registered = True ,attended = True ).all()
+
+        exists_user = any(event_participant.user_id == user_id for event_participant in event_participants)
+
+        if user_id == other_id:
+            raise ValueError("Both are same user")
+        
+        if exists_user == False: 
+            raise ValueError("User didnt participate")
+        
+        exists_other = any(event_participant.user_id == other_id for event_participant in event_participants)
+
+        if exists_other == False: 
+                raise ValueError("Other user didnt participate")
+                
+        reccomendation = session.query(Recommendation).filter_by(from_user_id = user_id, to_user_id = other_id , event_id=event_id).first()
+                                        
+        if reccomendation is None:
+                raise ValueError("recommendation not found")
+                                        
+        reccomendation.met = True
+
+        session.commit()
 
 
-    for user_id in ATTENDANCE[event_id]:
-        for user in ATTENDEES:
-            if user["id"] == user_id:
-                actual_attendees.append(user)
 
-
-    event_date = ''
-
-    for event in EVENTS:
-        if event["id"] == event_id:
-            event_date = event["date"]
-
-    
-    relationships =[]
-
-    for i in range(len(actual_attendees)):
-        for j in range(i + 1, len(actual_attendees)):
-            user_a = actual_attendees[i]
-            user_b = actual_attendees[j]
-            for confirm in MEETING_CONFIRMATIONS:
-                if (
-                    confirm["user_a"] == user_a["id"]
-                    and confirm["user_b"] == user_b["id"]
-                    and confirm["event_id"] == event_id
-                    and confirm["user_a_confirmed"]
-                    and confirm["user_b_confirmed"]
-                ):                    
-                    relationships.append({
-                        "user_a": user_a["id"],
-                        "user_b": user_b["id"],
-                        "event_id": event_id,
-                        "event_date": event_date
-                    })
-
-    return relationships
 
 
 
